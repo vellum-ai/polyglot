@@ -59,29 +59,32 @@ This is what makes Polyglot better than Duolingo on day one. Ask:
 - **What are your hobbies?** (becomes practice scenarios)
 - **Any upcoming travel or events related to this language?**
 
-Save this context using the polyglot_flashcard tool — no, wait. The life
-context is stored in the learner state. Just gather it naturally in
-conversation and note it. The init hook and user-prompt-submit hook will
-use it automatically once the user tells you.
-
-Actually — you need to save the life context to the learner state file.
-Use the bash tool to write it to the plugin's data directory:
+Once you've gathered it, persist the life context into the learner state
+file. The `user-prompt-submit` and `polyglot_practice` paths read
+`lifeContext` from there, so this is what makes future sessions personal.
+Use the bash tool to merge it in (bun is always available and handles the
+JSON safely):
 
 ```bash
-# Update the life context in learner-state.json
-cat /workspace/plugins/polyglot/data/learner-state.json | jq '.lifeContext = {
-  work: "<user's work>",
-  people: ["<person1>", "<person2>"],
-  hobbies: ["<hobby1>", "<hobby2>"],
-  upcomingTravel: [{"destination": "<place>", "date": "<date>", "languageRelevance": "<why relevant>"}],
-  goals: ["<goal1>"],
-  onboarded: true,
-  onboardedAt: now
-}' > /tmp/ls.json && mv /tmp/ls.json /workspace/plugins/polyglot/data/learner-state.json
+bun -e '
+  const p = "/workspace/plugins/polyglot/data/learner-state.json";
+  const s = JSON.parse(require("fs").readFileSync(p, "utf-8"));
+  s.lifeContext = {
+    work: "<user'\''s work>",
+    people: ["<person1>", "<person2>"],
+    hobbies: ["<hobby1>", "<hobby2>"],
+    upcomingTravel: [{ destination: "<place>", date: "<date>", languageRelevance: "<why relevant>" }],
+    goals: ["<goal1>"],
+    onboarded: true,
+    onboardedAt: new Date().toISOString(),
+  };
+  require("fs").writeFileSync(p, JSON.stringify(s, null, 2));
+'
 ```
 
-If jq is not available, read the file, modify it, and write it back
-with a simple node/bun script or manual JSON editing.
+Fill in only the fields the user actually gave you; leave the rest as empty
+arrays or strings. Setting `onboarded: true` is what tells the plugin the
+intake is complete.
 
 ## Step 3: First Practice Session (the win)
 
