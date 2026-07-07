@@ -1,0 +1,16 @@
+{
+  "languages": [
+    {
+      "code": "es",
+      "name": "Spanish",
+      "level": "A1",
+      "mode": "practice",
+      "ambientDensity": "low",
+      "correctionStyle": "gentle"
+    }
+  ],
+  "autoEnableAmbient": true,
+  "ambientContextThresholdDays": 14,
+  "dailyGoalMinutes": 15,
+  "maxAmbientDensity": "medium"
+}

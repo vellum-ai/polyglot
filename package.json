@@ -1,0 +1,10 @@
+{
+  "name": "polyglot",
+  "version": "0.1.0",
+  "description": "Ambient language acquisition through your AI assistant. Learn languages woven into your real life, not in a separate app.",
+  "license": "MIT",
+  "peerDependencies": {
+    "@vellumai/plugin-api": "^0.8.0"
+  },
+  "vellum": {}
+}

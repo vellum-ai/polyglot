@@ -1,0 +1,5 @@
+node_modules/
+bun.lock
+
+# Runtime learner state, written into the plugin directory at runtime.
+data/
